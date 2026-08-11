@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Model weights (large binaries -- distribute via a release or Git LFS instead)
+*.pt
+*.onnx
+
+# Media / outputs
+*.mp4
+*.avi
+*.mov
+outputs/
+runs/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
