@@ -25,7 +25,6 @@ import sys
 import cv2
 
 from classical_detector import ClassicalFireSmokeDetector
-from yolo_detector import YoloFireSmokeDetector
 from utils import draw_detections, FPSCounter, log_alert
 
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".bmp")
@@ -63,6 +62,8 @@ def build_detectors(args):
     if args.method in ("classical", "both"):
         classical = ClassicalFireSmokeDetector()
     if args.method in ("yolo", "both"):
+        from yolo_detector import YoloFireSmokeDetector  # lazy import: only needed for this path
+
         if not os.path.isfile(args.weights):
             print(
                 f"[WARN] YOLO weights not found at '{args.weights}'. "
